@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лёгкий сад — Подбор растений и создание цветника</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%237C9A58"/><text x="32" y="46" font-family="Georgia, serif" font-style="italic" font-size="38" fill="white" text-anchor="middle">Л</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #7C9A58;
+    --dark: #2C3A28;
+    --tint: #F0F4EB;
+    --bg: #F7F6F1;
+    --text: #333333;
+    --muted: #6B6F66;
+    --white: #FFFFFF;
+    --r-card: 20px;
+    --r-ctrl: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Golos Text', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.06;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+  /* ——— Шапка ——— */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247,246,241,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(51,51,51,.08);
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 600; color: var(--text); text-decoration: none; }
+  .logo em { font-style: italic; color: var(--primary); font-weight: 500; }
+  .topbar nav { display: flex; align-items: center; gap: 32px; }
+  .topbar nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .topbar nav a:hover { color: var(--primary); }
+  .topbar .nav-cta {
+    color: var(--dark) !important; font-weight: 600;
+    border-bottom: 2px solid var(--primary); padding-bottom: 3px;
+  }
+
+  /* ——— Герой ——— */
+  .hero { padding: 92px 0 64px; position: relative; }
+  .hero h1 { font-size: clamp(54px, 9vw, 108px); letter-spacing: -.015em; }
+  .hero h1 .accent { font-style: italic; color: var(--primary); font-weight: 500; }
+  .hero h1 .strike { position: relative; white-space: nowrap; }
+  .hero h1 .strike::after {
+    content: ""; position: absolute; left: -2%; right: -2%; top: 54%;
+    height: 3px; background: var(--primary); transform: rotate(-1.5deg);
+  }
+  .hero-bottom {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 40px; margin-top: 44px; flex-wrap: wrap;
+  }
+  .hero-bottom p { font-size: 19px; color: var(--muted); max-width: 520px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 52px; padding: 0 30px; border-radius: var(--r-ctrl);
+    font-family: inherit; font-size: 16px; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .btn-primary { background: var(--dark); color: var(--white); }
+  .btn-primary:hover { background: var(--primary); }
+  .btn-ghost { color: var(--text); border: 1px solid rgba(51,51,51,.25); background: transparent; }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* ——— Бегущая строка ——— */
+  .ticker {
+    border-top: 1px solid rgba(51,51,51,.1);
+    border-bottom: 1px solid rgba(51,51,51,.1);
+    overflow: hidden; white-space: nowrap; padding: 18px 0;
+    background: var(--bg);
+  }
+  .ticker-track { display: inline-block; animation: ticker 36s linear infinite; }
+  .ticker span {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic; font-size: 26px; color: var(--muted);
+    margin: 0;
+  }
+  .ticker span i { font-style: normal; color: var(--primary); font-size: 15px; vertical-align: middle; margin: 0 24px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ——— Секция «два пути» ——— */
+  .paths { padding: 110px 0 40px; }
+  .section-head { margin-bottom: 52px; }
+  .section-head h2 { font-size: clamp(40px, 6vw, 64px); }
+  .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 860px) { .path-grid { grid-template-columns: 1fr; } }
+  .path-card {
+    border-radius: var(--r-card); padding: 48px 44px;
+    display: flex; flex-direction: column;
+  }
+  .path-card.light { background: var(--tint); }
+  .path-card.dark { background: var(--dark); color: var(--white); }
+  .path-card.dark p, .path-card.dark li { color: rgba(255,255,255,.72); }
+  .path-card.dark .path-list li { border-top-color: rgba(255,255,255,.14); }
+  .path-card.dark .btn-outline { color: var(--white); border-color: rgba(255,255,255,.3); }
+  .path-card.dark .btn-outline:hover { background: var(--white); color: var(--dark); border-color: var(--white); }
+  .path-num { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 64px; color: var(--primary); line-height: 1; margin-bottom: 26px; }
+  .path-badge { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .path-card h3 { font-size: 36px; margin-bottom: 14px; }
+  .path-card > p { font-size: 16px; margin-bottom: 30px; }
+  .path-list { list-style: none; margin-bottom: 36px; }
+  .path-list li {
+    padding: 14px 0; font-size: 16px;
+    border-top: 1px solid rgba(51,51,51,.08);
+  }
+  .path-list li:first-child { border-top: none; padding-top: 0; }
+  .btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 30px; border-radius: var(--r-ctrl); font-size: 16px; font-weight: 500; text-decoration: none; border: 1px solid rgba(51,51,51,.25); color: var(--text); transition: all .15s ease; margin-top: auto; }
+  .btn-outline:hover { background: var(--primary); border-color: var(--primary); color: var(--white); }
+
+  /* ——— Как это работает ——— */
+  .how { padding: 110px 0; }
+  .how h2 { font-size: clamp(40px, 6vw, 64px); max-width: 700px; margin-bottom: 64px; }
+  .how h2 em { font-style: italic; color: var(--primary); font-weight: 500; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .step { border-top: 1px solid rgba(51,51,51,.1); } }
+  .step { padding: 0 36px; border-left: 1px solid rgba(51,51,51,.1); }
+  .step:first-child { padding-left: 0; border-left: none; }
+  .step .num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: var(--primary); border-bottom: 1px solid rgba(51,51,51,.15); display: inline-block; padding-bottom: 10px; margin-bottom: 22px; }
+  .step h3 { font-size: 28px; margin-bottom: 12px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* ——— Статистика ——— */
+  .stats { padding: 0 0 110px; }
+  .stats-row { display: flex; gap: 60px; flex-wrap: wrap; border-top: 1px solid rgba(51,51,51,.1); padding-top: 48px; }
+  .stat .serif {
+    font-size: clamp(48px, 6vw, 72px); color: var(--dark);
+    font-variant-numeric: lining-nums; /* цифры на одной базовой линии */
+  }
+  .stat .serif em { font-style: italic; color: var(--primary); font-weight: 500; }
+  .stat span { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  /* ——— Тёмная CTA ——— */
+  .cta { background: var(--dark); color: var(--white); padding: 110px 0; }
+  .cta-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr; } }
+  .cta h2 { font-size: clamp(40px, 6vw, 68px); }
+  .cta h2 em { font-style: italic; color: var(--primary); font-weight: 500; }
+  .cta p { color: rgba(255,255,255,.72); font-size: 18px; margin-top: 18px; max-width: 480px; }
+  .cta-side { display: flex; flex-direction: column; gap: 16px; }
+  .cta .btn-light { background: var(--white); color: var(--dark); }
+  .cta .btn-light:hover { background: var(--primary); color: var(--white); }
+  .cta .btn-outline-dark { border-color: rgba(255,255,255,.3); color: var(--white); }
+  .cta .btn-outline-dark:hover { background: var(--primary); border-color: var(--primary); }
+
+  /* ——— Футер ——— */
+  footer { border-top: 1px solid rgba(255,255,255,.12); background: var(--dark); color: rgba(255,255,255,.55); padding: 30px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+  footer .f-logo { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--white); font-size: 18px; }
+  footer .f-logo em { font-style: italic; color: var(--primary); font-weight: 500; }
+  footer .f-copy { font-family: 'Golos Text', Arial, sans-serif; font-size: 13px; color: rgba(255,255,255,.55); margin-left: 10px; }
+
+/* ——— Мелисса: плавающая кнопка и панель ——— */
+.melissa-btn {
+  position: fixed; right: 24px; bottom: 24px; z-index: 1000;
+  width: 60px; height: 60px; padding: 0; border: none; border-radius: 50%;
+  background: transparent; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(44,58,40,.18);
+  transition: transform .2s ease, opacity .2s ease;
+}
+body.melissa-open .melissa-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+.melissa-btn path { stroke-dasharray: 300; stroke-dashoffset: 0; }
+@keyframes write-m {
+  0%   { stroke-dashoffset: 0; }
+  18%  { stroke-dashoffset: 300; }
+  24%  { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+.melissa-btn:hover { transform: scale(1.06); }
+.melissa-btn svg { width: 100%; height: 100%; display: block; }
+.melissa-overlay {
+  position: fixed; inset: 0; z-index: 950;
+  background: rgba(44,58,40,.35);
+  opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+body.melissa-open .melissa-overlay { opacity: 1; pointer-events: auto; }
+.melissa-panel {
+  position: absolute; right: 0; top: 0; height: 100%;
+  width: 420px; max-width: 100%;
+  background: var(--bg); box-shadow: -12px 0 40px rgba(44,58,40,.2);
+  transform: translateX(100%); transition: transform .3s ease;
+  display: flex; flex-direction: column;
+}
+body.melissa-open .melissa-panel { transform: translateX(0); }
+.melissa-panel iframe { flex: 1; width: 100%; border: none; }
+@media (max-width: 640px) { .melissa-panel { width: 100%; } }
+
+
+  /* ——— Мобильная версия ——— */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .topbar nav { gap: 20px; }
+    .topbar nav a:not(.nav-cta) { display: none; } /* на телефоне остаются логотип и «Начать» */
+    .hero { padding: 64px 0 48px; }
+    .hero-bottom { margin-top: 32px; }
+    .paths { padding: 72px 0 32px; }
+    .path-card { padding: 32px 24px; }
+    .path-num { font-size: 48px; }
+    .how, .cta { padding: 72px 0; }
+    .stats { padding-bottom: 72px; }
+    .stats-row { gap: 32px; }
+    .step { padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="logo" href="#">Лёгкий <em>сад</em></a>
+    <nav>
+      <a href="#paths">Подбор растений</a>
+      <a href="#how">Как это работает</a>
+      <a class="nav-cta" href="#" onclick="toggleMelissa(); return false;">Начать</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Сад без <span class="strike">ошибок</span> <span class="accent">— с первого раза</span></h1>
+    <div class="hero-bottom">
+      <p>Опишите участок — подберём растения и соберём готовую схему посадки.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#" onclick="toggleMelissa(); return false;">Начать подбор с ИИ</a>
+        <a class="btn btn-ghost" href="#paths">Перейти в студию</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Гортензия метельчатая <i>·</i> Хоста <i>·</i> Мискантус <i>·</i> Лаванда <i>·</i> Астильба <i>·</i> Злаки <i>·</i> Эхинацея <i>·</i> Спирея <i>·</i> Гейхера <i>·</i> Флоксы <i>·</i></span>
+      <span>Гортензия метельчатая <i>·</i> Хоста <i>·</i> Мискантус <i>·</i> Лаванда <i>·</i> Астильба <i>·</i> Злаки <i>·</i> Эхинацея <i>·</i> Спирея <i>·</i> Гейхера <i>·</i> Флоксы <i>·</i></span>
+    </div>
+  </div>
+
+  <section class="paths wrap" id="paths">
+    <div class="section-head">
+      <h2>Два пути в один сад</h2>
+    </div>
+    <div class="path-grid">
+      <div class="path-card light">
+        <div class="path-num">№1</div>
+        <div class="path-badge">Рекомендуем · для новичков</div>
+        <h3>Быстрый подбор с ИИ</h3>
+        <p>Расскажите о своём участке простыми словами — подберём идеальные растения и соберём гармоничную композицию за вас.</p>
+        <ul class="path-list">
+          <li>Опишите участок своими словами</li>
+          <li>Получите подбор по свету, почве и климату</li>
+          <li>Возьмите готовую схему посадки</li>
+          <li>Наслаждайтесь цветением с весны до осени</li>
+        </ul>
+        <a class="btn-outline" href="#" onclick="toggleMelissa(); return false;">Начать подбор с ИИ</a>
+      </div>
+      <div class="path-card dark">
+        <div class="path-num">№2</div>
+        <div class="path-badge" style="color: rgba(255,255,255,.55);">Для точной настройки</div>
+        <h3>Творческая студия</h3>
+        <p>Полный контроль над каждым решением. Собирайте композицию сами — с умными подсказками и защитой от ошибок.</p>
+        <ul class="path-list">
+          <li>Выберите свет, почву и характер сада</li>
+          <li>Соберите схему мышью</li>
+          <li>Используйте подсказки по совместимости</li>
+          <li>Подключите ИИ-помощника в любой момент</li>
+        </ul>
+        <a class="btn-outline" href="#">Перейти в студию</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how wrap" id="how">
+    <h2>Три шага — и <em>цветник готов</em></h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Опишите участок</h3>
+        <p>Освещённость, почва, климат — своими словами, без терминов.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Изучите подборку</h3>
+        <p>Растения, подходящие именно вашим условиям, — с проверенной совместимостью.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Получите схему</h3>
+        <p>Схема посадки, карта цветения и список растений — готовые документы.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap">
+    <div class="stats-row">
+      <div class="stat"><div class="serif"><em>600</em>+</div><span>видов и сортов в базе</span></div>
+      <div class="stat"><div class="serif"><em>2</em> мин</div><span>на первый подбор</span></div>
+      <div class="stat"><div class="serif"><em>4</em></div><span>документа к композиции</span></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-grid">
+      <div>
+        <h2>Не знаете, с чего <em>начать?</em></h2>
+        <p>Попробуйте быстрый подбор с ИИ — опишите участок и получите первую композицию уже через две минуты.</p>
+      </div>
+      <div class="cta-side">
+        <a class="btn btn-light" href="#" onclick="toggleMelissa(); return false;">Начать подбор с ИИ</a>
+        <a class="btn btn-outline-dark" href="#paths">Смотреть возможности</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="f-logo">Лёгкий <em>сад</em> <span class="f-copy">© 2026</span></span>
+    <span>Онлайн-подбор растений и создание цветника</span>
+  </div>
+</footer>
+
+<!-- Мелисса: кнопка и панель -->
+
+<button class="melissa-btn" onclick="toggleMelissa()" aria-label="Мелисса — ИИ-помощник">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="#F0F4EB" stroke="rgba(44,58,40,.18)" stroke-width="2"/>
+    <path d="M 24 76 C 27 52, 32 30, 36 24 C 39 32, 43 50, 47 62 C 51 50, 55 30, 59 24 C 63 32, 67 52, 70 76" fill="none" stroke="#7C9A58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="melissa-overlay" id="melissaOverlay" onclick="if(event.target===this) toggleMelissa()">
+  <div class="melissa-panel">
+    <iframe src="ai-podbor.html?panel=1" title="Мелисса — подбор растений"></iframe>
+  </div>
+</div>
+
+
+<script>
+  function toggleMelissa() {
+    document.body.classList.toggle('melissa-open');
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.body.classList.remove('melissa-open');
+  });
+
+  (function () {
+    const btn = document.querySelector('.melissa-btn');
+    const path = btn ? btn.querySelector('path') : null;
+    if (!path) return;
+    let played = false;
+    try { played = sessionStorage.getItem('melissa_hi') === '1'; } catch (e) {}
+
+    btn.addEventListener('mouseenter', function () {
+      if (played) return;
+      played = true;
+      try { sessionStorage.setItem('melissa_hi', '1'); } catch (e) {}
+      path.style.animation = 'write-m .8s ease-in-out';
+    });
+  })();
+</script>
+
+</body>
+</html>
